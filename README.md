@@ -2,7 +2,7 @@
 
 Each commit demonstrates a step in the [React on Rails Tutorial](https://github.com/shakacode/react_on_rails/blob/master/docs/guides/tutorial.md).
 
-This maintained demo uses React on Rails 17.2.0 and matching Shakapacker 10.3.2 Ruby and JavaScript packages. See the lockfiles for the complete dependency versions.
+This maintained demo uses React on Rails 17.3.0 and matching Shakapacker 10.3.2 Ruby and JavaScript packages. See the lockfiles for the complete dependency versions.
 
 It provides a focused compatibility example for standard Rails SSR, TypeScript/MDX, and Fast Refresh. Keep this app small so those integration paths remain easy to understand and verify; larger application and React Server Components scenarios belong in the other React on Rails demos.
 
