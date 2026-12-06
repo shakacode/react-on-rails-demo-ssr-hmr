@@ -6433,13 +6433,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-on-rails@npm:17.2.1-rc.0":
-  version: 17.2.1-rc.0
-  resolution: "react-on-rails@npm:17.2.1-rc.0"
+"react-on-rails@npm:17.3.0":
+  version: 17.3.0
+  resolution: "react-on-rails@npm:17.3.0"
   peerDependencies:
     react: ">= 16"
     react-dom: ">= 16"
-  checksum: 63122504fd8084bab093ba86e86b39c638714032b398401eafc572e36233f4ad9ea6bec2745ad7918849667cfebf2a01a87a2dd324010722560c91317040ec0b
+  checksum: 13e66ad087af94bec9ce5ec2169b019075fbeacd0d762484e04bac2422db76e641c9eb3600b39d2f59b615573f1d9d7484a65264240ca28dbdf42f3015c8b4df
   languageName: node
   linkType: hard
 
@@ -6754,7 +6754,7 @@ __metadata:
     pnp-webpack-plugin: ^1.7.0
     react: ^19.3.0
     react-dom: ^19.3.0
-    react-on-rails: 17.2.1-rc.0
+    react-on-rails: 17.3.0
     react-refresh: ^0.19.0
     shakapacker: 10.3.2
     style-loader: ^4.0.0
