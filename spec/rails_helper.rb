@@ -8,6 +8,7 @@ require 'rspec/rails'
 # Add additional requires below this line. Rails is not loaded until this point!
 
 require 'capybara/rails'
+require_relative 'support/capybara_chrome_reset'
 
 SERVER_BUNDLE_PATH = File.expand_path('../public/packs/server-bundle.js', __dir__)
 
