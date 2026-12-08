@@ -16,6 +16,39 @@ echo "==> parse generated GitHub Actions YAML"
 ruby <<'RUBY'
 require "yaml"
 
+hook_root = ".github/cpflow-hooks"
+hook_manifests = []
+if File.exist?(hook_root) || File.symlink?(hook_root)
+  abort "#{hook_root} must be a directory" unless File.lstat(hook_root).directory?
+
+  Dir.children(hook_root).sort.each do |name|
+    directory = File.join(hook_root, name)
+    unless %w[promote-pre-deploy promote-post-deploy].include?(name) && File.lstat(directory).directory?
+      abort "#{directory} is not a supported promotion hook directory"
+    end
+
+    manifests = %w[action.yml action.yaml].map { |file| File.join(directory, file) }
+    manifests.select! { |path| File.exist?(path) || File.symlink?(path) }
+    unless manifests.one? && File.lstat(manifests.first).file?
+      abort "#{directory} must contain exactly one regular action.yml or action.yaml file"
+    end
+
+    path = manifests.first
+    begin
+      manifest = YAML.safe_load_file(path, aliases: true)
+    rescue Psych::Exception => e
+      abort "#{path} is not valid YAML: #{e.message}"
+    end
+    runs = manifest["runs"] if manifest.is_a?(Hash)
+    steps = runs["steps"] if runs.is_a?(Hash)
+    unless runs.is_a?(Hash) && runs["using"] == "composite" && steps.is_a?(Array) && steps.any?
+      abort "#{path} must define a composite action with at least one step"
+    end
+
+    hook_manifests << path
+  end
+end
+
 documents = Dir[
   ".github/actions/**/action.yml",
   ".github/actions/**/action.yaml",
@@ -25,7 +58,7 @@ documents = Dir[
   [path, YAML.load_file(path, aliases: true)]
 end
 
-documents.each_key do |path|
+(documents.keys + hook_manifests).each do |path|
   puts "parsed #{path}"
 end
 
