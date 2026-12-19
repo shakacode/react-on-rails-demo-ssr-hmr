@@ -6,9 +6,9 @@ ruby '3.4.13'
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
 gem 'rails', '~> 8.1'
 # Use sqlite3 as the database for Active Record
-gem 'sqlite3', '~> 2.9'
+gem 'sqlite3', '~> 2.10'
 # Use Puma as the app server
-gem 'puma', '~> 8.0'
+gem 'puma', '~> 8.1'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.15'
 # Use Redis adapter to run Action Cable in production
@@ -28,7 +28,7 @@ group :development, :test, :production do
 end
 
 group :development, :test do
-  gem 'rspec-rails', '~> 8.0.4'
+  gem 'rspec-rails', '~> 8.1.0'
 end
 
 group :development do
