@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   deploy-staging:
-    uses: shakacode/control-plane-flow/.github/workflows/cpflow-deploy-staging.yml@4c1d987d66e3f9707d7628235ffdb0dfa6a5d266 # v6.2.0
+    uses: shakacode/control-plane-flow/.github/workflows/cpflow-deploy-staging.yml@497a9ba73bdf627904c0ace8ccc741cc722b94b4 # v6.4.0
     with:
       staging_app_branch_default: "**"
     secrets:
